@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RoutineReel - ルーティン動画を自動作成</title>
+    <title>RoutineReel - ルーティン動画・動画日記</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body { font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif; color: #1a1a1a; background: #fafafa; line-height: 1.7; }
@@ -42,10 +42,12 @@
         .pro-card { background: linear-gradient(135deg, #1a1a2e, #16213e); color: #fff; border-radius: 20px; padding: 36px; text-align: center; }
         .pro-card h3 { font-size: 1.4rem; font-weight: 800; margin-bottom: 8px; }
         .pro-card .sub { color: rgba(255,255,255,0.7); margin-bottom: 24px; font-size: 0.95rem; }
-        .pro-list { list-style: none; text-align: left; max-width: 300px; margin: 0 auto 28px; }
-        .pro-list li { padding: 6px 0; font-size: 0.95rem; }
-        .pro-list li::before { content: "✓ "; color: #ff6b35; font-weight: 700; }
+        .pro-list { list-style: none; text-align: left; max-width: 400px; margin: 0 auto 24px; }
+        .pro-list li { padding: 6px 0 6px 1.4em; text-indent: -1.4em; font-size: 0.95rem; }
+        .pro-list li::before { content: "✓"; display: inline-block; width: 1.4em; text-indent: 0; color: #ff6b35; font-weight: 700; }
+        .pro-free { font-size: 0.85rem; color: rgba(255,255,255,0.7); text-align: left; max-width: 400px; margin: 0 auto 24px; }
         .pro-price { font-size: 0.95rem; color: rgba(255,255,255,0.7); }
+        .pro-price a { color: #fff; }
 
         /* Links */
         .links { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; padding: 36px 0; border-top: 1px solid #e8e8e8; }
@@ -61,10 +63,10 @@
     <div class="hero">
         <div class="container">
             <h1>RoutineReel</h1>
-            <p>朝活・筋トレ・夜のルーティン動画を<br>撮るだけで自動作成</p>
+            <p>朝のしたくが、1本の動画に。<br>写真か動画を入れるだけ。</p>
             <div class="badge-wrap">
                 <span class="badge">無料ダウンロード</span>
-                <span class="badge">iOS 18.0+</span>
+                <span class="badge">iPhone・iOS 18.0 以降</span>
                 <span class="badge">日本語対応</span>
             </div>
             <br>
@@ -79,23 +81,33 @@
             <div class="features">
                 <div class="feature-card">
                     <div class="feature-icon">🎬</div>
-                    <h3>ステップ別に撮影</h3>
-                    <p>ルーティンのステップを登録して、カウントダウンに合わせて1クリップずつ撮影。</p>
+                    <h3>手順ごとに入れる</h3>
+                    <p>ルーティンの手順ごとに枠があります。カメラで撮っても、アルバムから選んでもかまいません。空いた枠には、まとめて入れられます。</p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon">✂️</div>
-                    <h3>自動クリップ結合</h3>
-                    <p>撮影が終わったら自動でクリップを結合。テロップ付きの縦型動画が完成。</p>
+                    <h3>自動で1本にまとまる</h3>
+                    <p>縦の動画1本になり、ルーティン名や日付、手順名のテロップも自動で入ります。横向きの写真や動画も、縦に収まります。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">✏️</div>
+                    <h3>仕上がりを見ながら直せる</h3>
+                    <p>テロップ・写真の長さ・元の音・フィルタを、動画を見ながら選べます。動画の上に、好きな文字も置けます。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡️</div>
+                    <h3>写真・動画からすぐ作る</h3>
+                    <p>ルーティンを作らなくても、写真や動画を選ぶか撮るだけで1本になります。</p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon">📲</div>
-                    <h3>そのままSNSへ</h3>
-                    <p>完成動画をカメラロールに保存してTikTok・Instagram Reelsにすぐ投稿。</p>
+                    <h3>保存して、そのまま共有</h3>
+                    <p>動画はカメラロールに入ります。共有ボタンから TikTok や Instagram などに送れます。</p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon">🔁</div>
-                    <h3>ルーティンを記録</h3>
-                    <p>毎日続けるとその日の撮影済みバッジが付き、習慣の積み上がりが見える。</p>
+                    <h3>続けた日がひと目で分かる</h3>
+                    <p>ホームに今日の進み具合と、この7日に動画を作った日が並びます。決めた時刻のお知らせとウィジェットもあります。</p>
                 </div>
             </div>
         </div>
@@ -109,25 +121,25 @@
                 <li>
                     <div>
                         <h3>ルーティンを作る</h3>
-                        <p>朝・夜・運動などのプリセットから選ぶか、自分でステップを自由に設定。</p>
+                        <p>「朝のしたく」のような名前と、「窓を開ける」「白湯を飲む」のような手順を決めます。</p>
                     </div>
                 </li>
                 <li>
                     <div>
-                        <h3>ステップごとに撮影</h3>
-                        <p>カウントダウンに合わせてカメラを向けるだけ。秒数はステップごとに調整可。</p>
+                        <h3>写真か動画を入れる</h3>
+                        <p>手順ごとの枠に、撮るか、アルバムから選んで入れます。動画は1つの枠に15秒まで。</p>
                     </div>
                 </li>
                 <li>
                     <div>
-                        <h3>動画を書き出し</h3>
-                        <p>撮影後にプレビューを確認して書き出し。クリップの並び替えも可能。</p>
+                        <h3>「動画にする」を押す</h3>
+                        <p>仕上がりを見ながら、テロップや写真の長さを選びます。</p>
                     </div>
                 </li>
                 <li>
                     <div>
-                        <h3>SNSにシェア</h3>
-                        <p>カメラロールに保存された動画をそのままTikTokやReelsにアップ。</p>
+                        <h3>保存して共有する</h3>
+                        <p>「保存する」でカメラロールに入り、「共有する」でそのまま送れます。</p>
                     </div>
                 </li>
             </ol>
@@ -139,13 +151,15 @@
         <div class="container">
             <div class="pro-card">
                 <h3>RoutineReel Pro</h3>
-                <p class="sub">もっと自由に、もっときれいに</p>
+                <p class="sub">ルーティン動画を、<br>透かしなしで投稿する。</p>
                 <ul class="pro-list">
-                    <li>透かし（ウォーターマーク）なし</li>
-                    <li>動画の保存本数が無制限</li>
-                    <li>広告非表示</li>
+                    <li>動画にロゴ（透かし）が入らない</li>
+                    <li>広告が出ない</li>
+                    <li>ルーティン・手順・置く文字・作品の数に上限がない</li>
+                    <li>書体とフィルタを全部使える</li>
                 </ul>
-                <p class="pro-price">月額 ¥480 / 年額 ¥3,800</p>
+                <p class="pro-free">無料版は、ルーティン3つ・1つのルーティンに手順5つ・動画に置く文字1か所・アプリの中の作品は新しい3本までです。</p>
+                <p class="pro-price">月額 ¥480 / 年額 ¥3,800（自動更新）<br>料金と更新の条件は<a href="tokushoho.html">特定商取引法に基づく表記</a>をご確認ください。</p>
             </div>
         </div>
     </div>
