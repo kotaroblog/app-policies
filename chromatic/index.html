@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CHROMATIC - 色記憶パズルゲーム</title>
+    <title>CHROMATIC - 記憶ゲーム・脳トレ</title>
     <style>
         * { box-sizing: border-box; }
         body {
@@ -29,22 +29,18 @@
         }
         .subtitle { color: #8888AA; font-size: 1rem; margin-bottom: 32px; letter-spacing: 1px; }
 
-        /* パネルプレビュー */
-        .panels-preview {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-            max-width: 280px;
-            margin: 0 auto 40px;
-        }
-        .panel {
-            aspect-ratio: 1;
-            border-radius: 18px;
-        }
-        .panel-red    { background: radial-gradient(circle at 35% 30%, #FF6B6B, #CC2222); box-shadow: 0 0 24px rgba(255,60,60,0.5); }
-        .panel-green  { background: radial-gradient(circle at 35% 30%, #4AE580, #1A8C3A); box-shadow: 0 0 24px rgba(40,220,100,0.5); }
-        .panel-blue   { background: radial-gradient(circle at 35% 30%, #4A90FF, #1A4ACC); box-shadow: 0 0 24px rgba(60,120,255,0.5); }
-        .panel-yellow { background: radial-gradient(circle at 35% 30%, #FFD700, #CC9000); box-shadow: 0 0 24px rgba(255,210,0,0.5); }
+        /* 5本のゲームと今日の5問の札（色はアプリと同じ） */
+        .games { list-style: none; padding: 0; margin: 0 0 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .games li { border-radius: 18px; padding: 5px; display: flex; flex-direction: column; }
+        .games strong { font-size: 1.15rem; line-height: 1.4; padding: 6px 10px 8px; }
+        .games span { flex: 1; background: #17171F; color: #C8C8DC; border-radius: 13px; padding: 12px; font-size: 0.88rem; line-height: 1.7; }
+        .games b { display: block; color: #F5F5FA; margin-bottom: 2px; }
+        .g-sequence { background: #007AFF; color: #fff; }
+        .g-spot     { background: #34C759; color: #17171F; }
+        .g-change   { background: #FF9500; color: #17171F; }
+        .g-pair     { background: #AF52DE; color: #fff; }
+        .g-tone     { background: #FF2D55; color: #fff; }
+        .g-daily    { background: #F0F0FF; color: #17171F; }
 
         /* 特徴リスト */
         .features { list-style: none; padding: 0; margin: 0; }
@@ -66,28 +62,13 @@
             font-size: 0.95rem;
         }
 
-        /* モードハイライト */
-        .modes {
-            display: flex;
-            justify-content: space-between;
-            gap: 8px;
-            margin: 24px 0 8px;
-        }
-        .mode-tag {
-            flex: 1;
-            text-align: center;
-            padding: 10px 8px;
-            border-radius: 10px;
-            font-weight: 700;
-            font-size: 0.85rem;
-            letter-spacing: 2px;
-        }
-        .mode-normal { color: #4A90FF; background: rgba(74,144,255,0.10); border: 1px solid rgba(74,144,255,0.3); }
-        .mode-fast   { color: #FFD700; background: rgba(255,215,0,0.10); border: 1px solid rgba(255,215,0,0.3); }
-        .mode-insane { color: #FF3C3C; background: rgba(255,60,60,0.12); border: 1px solid rgba(255,60,60,0.35); }
+        .features a { color: #A0A0FF; }
+
+        .store { display: block; width: fit-content; margin: 32px auto 0; padding: 14px 32px; border-radius: 999px; background: #F0F0FF; color: #17171F; font-weight: 700; text-decoration: none; }
 
         .links { margin-top: 40px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.1); }
         .links a {
+            display: inline-block;
             color: #A0A0FF;
             margin-right: 16px;
             font-size: 0.9rem;
@@ -106,47 +87,47 @@
 </head>
 <body>
     <h1>CHROMATIC</h1>
-    <p class="subtitle">色記憶パズルゲーム</p>
+    <p class="subtitle">5種類の記憶ゲーム。毎日2分の今日の5問</p>
 
-    <div class="panels-preview">
-        <div class="panel panel-red"></div>
-        <div class="panel panel-green"></div>
-        <div class="panel panel-blue"></div>
-        <div class="panel panel-yellow"></div>
-    </div>
+    <ul class="games">
+        <li class="g-sequence"><strong>シーケンス</strong><span><b>順番の記憶</b>光ったパネルの順にタップ。1ラウンドごとに1つ増えます。</span></li>
+        <li class="g-spot"><strong>スポット</strong><span><b>位置の記憶</b>一瞬だけ光ったマスを、全部当てます。</span></li>
+        <li class="g-change"><strong>チェンジ</strong><span><b>変化に気づく</b>色が変わった1枚を当てます。60秒で何問当てられるか。</span></li>
+        <li class="g-pair"><strong>ペア</strong><span><b>組み合わせの記憶</b>形と色の組を覚えて、形ごとの色を答えます。</span></li>
+        <li class="g-tone"><strong>トーン</strong><span><b>色そのものの記憶</b>見た色を、色あいと明るさのつまみで作り直します。</span></li>
+        <li class="g-daily"><strong>今日の5問</strong><span><b>毎日、約2分</b>5本のゲームをひと巡り。問題は毎日0時に変わります。</span></li>
+    </ul>
 
     <ul class="features">
         <li>
-            <strong>シンプルな色記憶パズル</strong>
-            <span>4色のパネルが光る順番を覚えて、同じ順番でタップ。正解するたびにシーケンスが延びていきます。</span>
+            <strong>今日の記憶が「かたち」で見える</strong>
+            <span>今日の5問は、全員が同じ問題です。結果は500点満点の点数と、五角形の「記憶のかたち」で見られ、友だちにも送れます。</span>
         </li>
         <li>
-            <strong>3つの難易度モード</strong>
-            <span>選んだモードによって開始時の速度が変わります。速度はラウンドが進むほど5段階で加速。</span>
-            <div class="modes">
-                <div class="mode-tag mode-normal">NORMAL</div>
-                <div class="mode-tag mode-fast">FAST</div>
-                <div class="mode-tag mode-insane">INSANE</div>
-            </div>
+            <strong>続けた日がカレンダーに残る</strong>
+            <span>遊んだ日と点数を、あとから振り返れます。1日休んでも、週1回までなら連続記録は途切れません。</span>
         </li>
         <li>
-            <strong>Game Center リーダーボード</strong>
-            <span>難易度別に世界中のプレイヤーとスコアを競えます。連続プレイストリーク機能も搭載。</span>
+            <strong>Game Center のランキング</strong>
+            <span>シーケンス・チェンジ・スポットの3つで、スコアを競えます。</span>
         </li>
         <li>
-            <strong>色覚サポートモード</strong>
-            <span>パネルにR / G / B / Y の記号を重ねて表示。色の判別が苦手な方でも快適にプレイできます。</span>
+            <strong>自分に合わせて遊べる</strong>
+            <span>覚える時間の長さや、シーケンスの速さとパネルの枚数を選べます。色に番号を重ねる色覚サポートもあります（トーンを除く）。</span>
         </li>
         <li>
-            <strong>広告削除オプション</strong>
-            <span>サブスクリプションなし。一度の購入で広告を永久に非表示にできます。</span>
+            <strong>プレミアム（買い切り ¥240）</strong>
+            <span>過去の日の「今日の5問」に挑戦でき、広告が出なくなります。月額の料金はかかりません。くわしくは<a href="tokushoho.html">特定商取引法に基づく表記</a>をご確認ください。</span>
         </li>
     </ul>
+
+    <a class="store" href="https://apps.apple.com/jp/app/id6763730800">App Store で見る</a>
 
     <div class="links">
         <a href="privacy-policy.html">プライバシーポリシー</a>
         <a href="terms.html">利用規約</a>
         <a href="support.html">サポート</a>
+        <a href="tokushoho.html">特定商取引法に基づく表記</a>
     </div>
 
     <footer>
